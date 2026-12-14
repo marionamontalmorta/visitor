@@ -1,0 +1,22 @@
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        Document document = new Document();
+        document.add(new Heading("Design Patterns", 1));
+        document.add(new Paragraph(
+                "Design patterns provide reusable solutions."));
+        document.add(new Heading("Available patterns", 2));
+        document.add(new BulletList(List.of(
+                "Observer", "Visitor", "Strategy")));
+        document.add(new Image("diagram.png", "Class diagram"));
+
+        HtmlExportVisitor html = new HtmlExportVisitor();
+
+        String result = html.export(document);
+        System.out.println(result);
+
+        System.out.println("--- SEGONA VEGADA ---");
+        System.out.println(html.export(document));
+    }
+}
