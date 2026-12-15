@@ -12,11 +12,13 @@ public class Main {
         document.add(new Image("diagram.png", "Class diagram"));
 
         HtmlExportVisitor html = new HtmlExportVisitor();
+        MarkdownExportVisitor markdown = new MarkdownExportVisitor();
 
-        String result = html.export(document);
-        System.out.println(result);
-
-        System.out.println("--- SEGONA VEGADA ---");
+        System.out.println("HTML");
         System.out.println(html.export(document));
+        System.out.println();
+
+        System.out.println("Markdown");
+        System.out.println(markdown.export(document));
     }
 }
