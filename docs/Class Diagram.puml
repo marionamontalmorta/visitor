@@ -1,0 +1,92 @@
+@startuml
+!pragma layout smetana
+skinparam style strictuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+skinparam classBackgroundColor white
+skinparam classBorderColor black
+skinparam ArrowColor black
+skinparam classFontStyle bold
+hide circle
+
+class Main {
+  + main(args: String[]): void
+}
+
+class Document {
+  - elements: List<DocumentElement>
+  + add(element: DocumentElement): void
+  + getElements(): List<DocumentElement>
+  + accept(visitor: DocumentVisitor): void
+}
+
+interface "«interface» DocumentElement" as DocumentElement {
+  + accept(visitor: DocumentVisitor): void
+}
+
+interface "«interface» DocumentVisitor" as DocumentVisitor {
+  + visit(heading: Heading): void
+  + visit(paragraph: Paragraph): void
+  + visit(image: Image): void
+  + visit(list: BulletList): void
+}
+
+class Heading {
+  - text: String
+  - level: int
+  + getText(): String
+  + getLevel(): int
+  + accept(visitor: DocumentVisitor): void
+}
+class Paragraph {
+  - text: String
+  + getText(): String
+  + accept(visitor: DocumentVisitor): void
+}
+class Image {
+  - url: String
+  - altText: String
+  + getUrl(): String
+  + getAltText(): String
+  + accept(visitor: DocumentVisitor): void
+}
+class BulletList {
+  - items: List<String>
+  + getItems(): List<String>
+  + accept(visitor: DocumentVisitor): void
+}
+
+class HtmlExportVisitor {
+  - blocks: List<String>
+  + visit(heading: Heading): void
+  + visit(paragraph: Paragraph): void
+  + visit(image: Image): void
+  + visit(list: BulletList): void
+  + export(document: Document): String
+  + getResult(): String
+}
+class MarkdownExportVisitor {
+  - blocks: List<String>
+  + visit(heading: Heading): void
+  + visit(paragraph: Paragraph): void
+  + visit(image: Image): void
+  + visit(list: BulletList): void
+  + export(document: Document): String
+  + getResult(): String
+}
+
+Main ..> Document
+Main ..> HtmlExportVisitor
+Main ..> MarkdownExportVisitor
+Document "1" o-- "0..* elements" DocumentElement
+DocumentElement <|.. Heading
+DocumentElement <|.. Paragraph
+DocumentElement <|.. Image
+DocumentElement <|.. BulletList
+DocumentVisitor <|.. HtmlExportVisitor
+DocumentVisitor <|.. MarkdownExportVisitor
+Document ..> DocumentVisitor : uses
+DocumentElement ..> DocumentVisitor : uses
+@enduml
