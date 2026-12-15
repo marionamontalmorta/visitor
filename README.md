@@ -20,9 +20,9 @@ visitor/
 │   └── Main.java                   Example document + both exports
 ├── src/test/java/                  JUnit 5 tests
 └── docs/
-    ├── report.pdf                  Written explanation of the design
-    ├── uml.png                     UML class diagram
-    └── uml.puml                    UML source (PlantUML)
+    ├── Exercise Visitor Pattern Mariona Montal.pdf       Written explanation of the design
+    ├── Class Diagram.png                                 UML class diagram
+    └── Class Diagram.puml                                UML source (PlantUML)
 ```
 
 ## Design
